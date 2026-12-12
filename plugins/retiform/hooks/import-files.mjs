@@ -3,7 +3,7 @@
 // instruction files and decision records the skill may propose to upload, and each candidate it skipped with the
 // reason. It uploads nothing and reads no file's content into its output.
 //
-// `--stage <path>...` copies the confirmed candidates into a new folder for `kg upload <folder>` (step 2), and
+// `--stage <path>...` copies the confirmed candidates into a new folder for `retiform upload <folder>` (step 2), and
 // `--clean <folder>` removes that folder afterwards. Upload skips a path with a segment starting with
 // `.` and any extension but Markdown's, and name a file chosen on its own by its path from the current folder, so the copies are
 // renamed by uploadName and sit under a folder named after the linked Project: each one's external identifier is
@@ -250,7 +250,7 @@ export function uploadName(path) {
 }
 
 /**
- * Copies the confirmed candidates `paths` of the repository holding `start` into a new folder, for `kg upload`.
+ * Copies the confirmed candidates `paths` of the repository holding `start` into a new folder, for `retiform upload`.
  * Returns `{ status: 0, folder, files: [{ path, externalId }] }`; or `{ status: 1, error }`, copying nothing, when
  * the repository is not linked or a path is not a candidate to propose (a skipped one included); 2 outside one.
  */
