@@ -37,8 +37,8 @@ One entry per decision. Its `statement` has two parts, in this order, at most 4,
 2. **`Reason:`** followed by why it was chosen, including the alternative given up where there was one.
 
 `about` holds the Project of this repository (the identifier in the session-start instruction), plus the
-identifiers of the decision's subjects where they exist in the tenant (find them with `search` or
-`query_entities`). A decision that applies to every repository of the tenant is recorded without the Project.
+identifiers of the decision's subjects where they exist in the tenant (find them with `search`, or
+`list_projects` for a Project). A decision that applies to every repository of the tenant is recorded without the Project.
 
 ## Before recording
 

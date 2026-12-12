@@ -1,5 +1,5 @@
 {
-  "description": "Adds shared-decision context to linked sessions, preserves recorded work across compaction, and reminds each prompt to retrieve settled context before acting.",
+  "description": "Adds shared-decision context to linked sessions, preserves recorded work across compaction, reminds each prompt to retrieve settled context before acting, and lets the Retiform bridge wake the session when the developer agrees.",
   "hooks": {
     "SessionStart": [
       {
@@ -9,6 +9,16 @@
             "command": "node",
             "args": ["${CLAUDE_PLUGIN_ROOT}/hooks/session-start.mjs"],
             "timeout": 3
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node",
+            "args": ["${CLAUDE_PLUGIN_ROOT}/hooks/reactive.mjs", "session-start"],
+            "timeout": 10
           }
         ]
       }
@@ -25,6 +35,19 @@
         ]
       }
     ],
+    "PostToolUse": [
+      {
+        "matcher": "mcp__plugin_retiform_retiform__.*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node",
+            "args": ["${CLAUDE_PLUGIN_ROOT}/hooks/prompt-reminder.mjs"],
+            "timeout": 3
+          }
+        ]
+      }
+    ],
     "UserPromptSubmit": [
       {
         "hooks": [
@@ -33,6 +56,41 @@
             "command": "node",
             "args": ["${CLAUDE_PLUGIN_ROOT}/hooks/prompt-reminder.mjs"],
             "timeout": 3
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node",
+            "args": ["${CLAUDE_PLUGIN_ROOT}/hooks/reactive.mjs", "prompt"],
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node",
+            "args": ["${CLAUDE_PLUGIN_ROOT}/hooks/reactive.mjs", "stop"],
+            "asyncRewake": true,
+            "timeout": 43200
+          }
+        ]
+      }
+    ],
+    "SessionEnd": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node",
+            "args": ["${CLAUDE_PLUGIN_ROOT}/hooks/reactive.mjs", "end"],
+            "timeout": 10
           }
         ]
       }
